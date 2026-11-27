@@ -1,0 +1,11 @@
+{
+  "name": "OQRA",
+  "short_name": "OQRA",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#0F1A2E",
+  "background_color": "#0F1A2E",
+  "display": "standalone"
+}

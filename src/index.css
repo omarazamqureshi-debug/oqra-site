@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 217 22% 7%;
+    --foreground: 40 19% 91%;
+
+    --card: 215 21% 11%;
+    --card-foreground: 40 19% 91%;
+
+    --popover: 215 21% 11%;
+    --popover-foreground: 40 19% 91%;
+
+    --primary: 217 22% 7%;
+    --primary-foreground: 40 19% 91%;
+
+    --secondary: 27 58% 56%;
+    --secondary-foreground: 217 22% 7%;
+
+    --muted: 215 21% 11%;
+    --muted-foreground: 218 8% 74%;
+
+    --accent: 27 58% 56%;
+    --accent-foreground: 217 22% 7%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 218 17% 18%;
+    --input: 218 17% 18%;
+    --ring: 27 58% 56%;
+
+    --radius: 1.25rem;
+
+    --navy: 217 22% 7%;
+    --navy-light: 215 21% 11%;
+    --copper: 27 58% 56%;
+    --copper-light: 27 68% 65%;
+    --copper-glow: 28 75% 76%;
+    --cream: 40 19% 91%;
+
+    /* Light section tokens */
+    --light-bg: 35 25% 96%;
+    --light-card: 0 0% 100%;
+    --light-foreground: 220 40% 15%;
+    --light-muted: 220 15% 45%;
+    --light-border: 220 15% 88%;
+
+    --font-display: 'Instrument Serif', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+
+    --sidebar-background: 220 45% 10%;
+    --sidebar-foreground: 35 30% 95%;
+    --sidebar-primary: 220 45% 10%;
+    --sidebar-primary-foreground: 35 30% 95%;
+    --sidebar-accent: 220 30% 18%;
+    --sidebar-accent-foreground: 35 30% 95%;
+    --sidebar-border: 220 30% 20%;
+    --sidebar-ring: 30 55% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .gradient-navy {
+    background: linear-gradient(135deg, hsl(var(--navy)) 0%, hsl(var(--navy-light)) 100%);
+  }
+  .gradient-copper {
+    background: linear-gradient(135deg, hsl(var(--copper)) 0%, hsl(var(--copper-light)) 100%);
+  }
+  .text-gradient-copper {
+    background: linear-gradient(135deg, hsl(var(--copper)) 0%, hsl(var(--copper-glow)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Light section styling */
+  .section-light {
+    background: hsl(var(--light-bg));
+    color: hsl(var(--light-foreground));
+    position: relative;
+    overflow: hidden;
+  }
+  .section-light::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      linear-gradient(135deg, transparent 25%, hsla(30, 55%, 50%, 0.03) 50%, transparent 75%),
+      radial-gradient(ellipse at 20% 50%, hsla(30, 60%, 60%, 0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, hsla(220, 40%, 70%, 0.04) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .section-light::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(0deg, hsla(220, 30%, 80%, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, hsla(220, 30%, 80%, 0.08) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  /* Glossy dark section — matches LinkedIn poster: copper radial glow + dot grid */
+  .section-glossy {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 60% 50% at 85% 10%, hsla(28, 75%, 55%, 0.22) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 60% at 15% 90%, hsla(218, 50%, 18%, 0.55) 0%, transparent 65%),
+      linear-gradient(160deg, hsl(218 50% 9%) 0%, hsl(218 48% 7%) 60%, hsl(218 55% 5%) 100%);
+  }
+  .section-glossy::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, hsla(35, 30%, 90%, 0.08) 1px, transparent 0);
+    background-size: 28px 28px;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 85%);
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 85%);
+  }
+  .section-glossy::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, hsla(28, 75%, 60%, 0.35) 50%, transparent 100%);
+    pointer-events: none;
+  }
+
+  /* Poster-style copper underline divider */
+  .copper-divider {
+    height: 1px;
+    width: 80px;
+    background: linear-gradient(90deg, transparent, hsl(var(--copper)), transparent);
+    margin: 1.5rem auto;
+  }
+
+  /* Italic Playfair display accent — matches poster headline style */
+  .font-display-italic {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 500;
+  }
+}
+
+@layer utilities {
+  .eyebrow {
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: hsl(var(--copper-light));
+    font-weight: 500;
+  }
+  .h-section {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    line-height: 1.08;
+  }
+  .card-dark {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: 1.25rem;
+  }
+}

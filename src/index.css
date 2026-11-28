@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,14 +6,14 @@
 
 @layer base {
   :root {
-    --background: 217 22% 7%;
-    --foreground: 40 19% 91%;
+    --background: 0 0% 100%;
+    --foreground: 216 13% 8%;
 
-    --card: 215 21% 11%;
-    --card-foreground: 40 19% 91%;
+    --card: 0 0% 100%;
+    --card-foreground: 216 13% 8%;
 
-    --popover: 215 21% 11%;
-    --popover-foreground: 40 19% 91%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 13% 8%;
 
     --primary: 217 22% 7%;
     --primary-foreground: 40 19% 91%;
@@ -21,8 +21,8 @@
     --secondary: 27 58% 56%;
     --secondary-foreground: 217 22% 7%;
 
-    --muted: 215 21% 11%;
-    --muted-foreground: 218 8% 74%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 214 9% 32%;
 
     --accent: 27 58% 56%;
     --accent-foreground: 217 22% 7%;
@@ -30,8 +30,8 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 218 17% 18%;
-    --input: 218 17% 18%;
+    --border: 220 12% 90%;
+    --input: 220 12% 90%;
     --ring: 27 58% 56%;
 
     --radius: 1.25rem;
@@ -50,7 +50,7 @@
     --light-muted: 220 15% 45%;
     --light-border: 220 15% 88%;
 
-    --font-display: 'Instrument Serif', Georgia, serif;
+    --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
     --font-body: 'Inter', system-ui, sans-serif;
 
     --sidebar-background: 220 45% 10%;

@@ -14,7 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['Instrument Serif', 'Georgia', 'serif'],
+        display: ['Inter Tight', 'Inter', 'system-ui', 'sans-serif'],
         body: ['Inter', 'system-ui', 'sans-serif'],
       },
       colors: {
@@ -61,6 +61,11 @@ export default {
           glow: "hsl(var(--copper-glow) / <alpha-value>)",
         },
         cream: "hsl(var(--cream) / <alpha-value>)",
+        ink: "#111418",
+        slate: "#4A5058",
+        mist: "#F4F5F7",
+        line: { DEFAULT: "#E4E6EA", strong: "#D5D8DD" },
+        "copper-dark": "#9A4F22",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background) / <alpha-value>)",
           foreground: "hsl(var(--sidebar-foreground) / <alpha-value>)",

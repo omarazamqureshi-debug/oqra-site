@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import { BOOKING_URL } from "@/lib/utils";
 
 const MobileCtaBar = () => {
@@ -13,28 +11,20 @@ const MobileCtaBar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  if (!show) return null;
+
   return (
-    <AnimatePresence>
-      {show && (
-        <motion.div
-          initial={{ y: 80, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 80, opacity: 0 }}
-          transition={{ duration: 0.25 }}
-          className="md:hidden fixed bottom-0 left-0 right-0 z-50 p-3 bg-background/90 backdrop-blur-lg border-t border-border"
-        >
-          <a
-            href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 w-full bg-copper text-accent-foreground py-3.5 rounded-full font-semibold text-base"
-          >
-            Book a free demo
-            <ArrowRight className="w-4 h-4" />
-          </a>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 p-3 bg-white/95 backdrop-blur border-t border-line">
+      <a
+        href={BOOKING_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center justify-center w-full min-h-[48px] rounded-[10px] font-semibold text-white"
+        style={{ background: "#C2703D" }}
+      >
+        Book a free 30 min call
+      </a>
+    </div>
   );
 };
 

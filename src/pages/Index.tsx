@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Linkedin, Building2, LineChart, Landmark, Hammer, FileSpreadsheet, ShieldCheck, Users } from "lucide-react";
 import MobileCtaBar from "@/components/MobileCtaBar";
 import { BOOKING_URL } from "@/lib/utils";
@@ -187,10 +187,10 @@ const engagements = [
   { icon: LineChart, title: "Fractional CFO", body: "Strategy, cash flow, funding and refinance planning." },
 ];
 
-const Wordmark = ({ size = 22, color = INK }: { size?: number; color?: string }) => (
+const Wordmark = ({ size = 22, color = INK, dot = BLUE }: { size?: number; color?: string; dot?: string }) => (
   <span className="inline-flex items-baseline font-extrabold leading-none" style={{ fontSize: size, letterSpacing: "0.01em", color }}>
     OQRA
-    <span aria-hidden="true" className="inline-block rounded-full" style={{ width: size * 0.3, height: size * 0.3, marginLeft: size * 0.1, background: BLUE }} />
+    <span aria-hidden="true" className="inline-block rounded-full" style={{ width: size * 0.3, height: size * 0.3, marginLeft: size * 0.1, background: dot, transition: "background 300ms" }} />
   </span>
 );
 
@@ -216,6 +216,13 @@ const ArrowBtn = ({ label, big = false }: { label: string; big?: boolean }) => (
 const Index = () => {
   const [svc, setSvc] = useState(0);
   const [region, setRegion] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const newsRef = useRef<HTMLDivElement>(null);
   const cur = services[svc];
 
@@ -223,22 +230,25 @@ const Index = () => {
     <div className="bg-white p-3" style={{ color: INK }}>
       {/* HERO */}
       <section id="top" className="rounded-[28px] text-white overflow-hidden pt-5 px-5" style={{ backgroundColor: BLUE, ...grid(64) }}>
-        <header className="max-w-[1000px] mx-auto bg-white rounded-full py-2 pr-2 pl-4 sm:pl-5 flex items-center justify-between gap-2 sm:gap-3 shadow-[0_8px_30px_rgba(5,15,80,0.18)]">
-          <a href="#top" className="flex items-center min-h-[44px]" style={{ color: INK }} aria-label="OQRA Accountants home">
-            <Wordmark />
-            <span className="ml-1.5 sm:ml-2 text-[10px] min-[400px]:text-[11px] sm:text-[13px] font-semibold tracking-[0.04em] sm:tracking-[0.08em] uppercase" style={{ color: "#5A6080" }}>Accountants</span>
+        <div className="h-[60px]" aria-hidden="true" />
+        <div className="fixed top-5 inset-x-0 z-50 px-5 pointer-events-none">
+        <header className={`pointer-events-auto max-w-[1000px] mx-auto rounded-full py-2 pr-2 pl-4 sm:pl-5 flex items-center justify-between gap-2 sm:gap-3 transition-all duration-300 ${scrolled ? "bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgba(5,15,80,0.18)]" : "bg-transparent"}`}>
+          <a href="#top" className="flex items-center min-h-[44px]" aria-label="OQRA Accountants home">
+            <Wordmark color={scrolled ? INK : "#FFFFFF"} dot={scrolled ? BLUE : INK} />
+            <span className="ml-1.5 sm:ml-2 text-[10px] min-[400px]:text-[11px] sm:text-[13px] font-semibold tracking-[0.04em] sm:tracking-[0.08em] uppercase transition-colors duration-300" style={{ color: scrolled ? "#5A6080" : "#C8D2FF" }}>Accountants</span>
           </a>
-          <nav aria-label="Main" className="hidden md:flex gap-6 text-sm font-medium" style={{ color: "#3A4166" }}>
-            <a href="#real-estate" className="hover:text-[#1238F5]">Real estate</a>
-            <a href="#services" className="hover:text-[#1238F5]">Services</a>
-            <a href="#insights" className="hover:text-[#1238F5]">Insights</a>
-            <a href="#news" className="hover:text-[#1238F5]">News</a>
-            <a href="#engage" className="hover:text-[#1238F5]">Work with us</a>
+          <nav aria-label="Main" className={`hidden md:flex gap-6 text-sm font-medium transition-colors duration-300 ${scrolled ? "text-[#3A4166] [&_a:hover]:text-[#1238F5]" : "text-white/90 [&_a:hover]:text-white"}`}>
+            <a href="#real-estate">Real estate</a>
+            <a href="#services">Services</a>
+            <a href="#insights">Insights</a>
+            <a href="#news">News</a>
+            <a href="#engage">Work with us</a>
           </nav>
-          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] px-4 sm:px-5 rounded-full text-sm font-semibold text-white whitespace-nowrap" style={{ background: BLUE }}>
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] px-4 sm:px-5 rounded-full text-sm font-semibold whitespace-nowrap transition-colors duration-300" style={scrolled ? { background: BLUE, color: "#FFFFFF" } : { background: "#FFFFFF", color: BLUE }}>
             Book a<span className="hidden sm:inline">&nbsp;free</span>&nbsp;call
           </a>
         </header>
+        </div>
 
         <div className="max-w-[1180px] mx-auto px-5 pt-20 pb-16 md:pt-24 flex flex-wrap gap-10 items-end justify-between">
           <div className="flex-[999_1_560px] min-w-0">

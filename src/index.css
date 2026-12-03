@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -50,8 +50,8 @@
     --light-muted: 220 15% 45%;
     --light-border: 220 15% 88%;
 
-    --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
-    --font-body: 'Inter', system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
 
     --sidebar-background: 220 45% 10%;
     --sidebar-foreground: 35 30% 95%;
@@ -191,3 +191,7 @@
     border-radius: 1.25rem;
   }
 }
+
+@keyframes oqra-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: oqra-marquee 32s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }

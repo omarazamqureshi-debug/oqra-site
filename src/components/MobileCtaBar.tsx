@@ -19,8 +19,8 @@ const MobileCtaBar = () => {
         href={BOOKING_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center w-full min-h-[48px] rounded-[10px] font-semibold text-white"
-        style={{ background: "#C2703D" }}
+        className="flex items-center justify-center w-full min-h-[48px] rounded-full font-semibold text-white"
+        style={{ background: "#1238F5" }}
       >
         Book a free 30 min call
       </a>

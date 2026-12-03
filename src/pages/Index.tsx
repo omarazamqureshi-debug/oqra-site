@@ -1,228 +1,390 @@
-import { Check } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Building2, LineChart, Landmark, Hammer, FileSpreadsheet, ShieldCheck, Users } from "lucide-react";
 import MobileCtaBar from "@/components/MobileCtaBar";
 import { BOOKING_URL } from "@/lib/utils";
 
-const NAVY = "#030820";
-const COPPER = "#C2703D";
-const gridPattern = {
-  backgroundColor: NAVY,
-  backgroundImage:
-    "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
-  backgroundSize: "28px 28px",
-  backgroundPosition: "-1px -1px",
-};
+const BLUE = "#1238F5";
+const INK = "#0A0F2C";
+const grid = (size: number, alpha = 0.07) => ({
+  backgroundImage: `linear-gradient(rgba(255,255,255,${alpha}) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,${alpha}) 1px, transparent 1px)`,
+  backgroundSize: `${size}px ${size}px`,
+});
 
-const stats = [
-  { big: "£150", small: "Plans from, per month" },
-  { big: "3", small: "Countries: UK, Ireland, US" },
-  { big: "9", small: "Services under one roof" },
-  { big: "MTD", small: "Making Tax Digital ready" },
+const software = ["Buildium", "AppFolio", "QuickBooks", "Xero", "Airtable", "TaxAct", "Mercury", "Excel", "Google Sheets"];
+
+const realEstate = [
+  { icon: Building2, title: "Portfolio & entity accounting", body: "Books for every LLC and property, reconciled to the bank and to your property management software." },
+  { icon: FileSpreadsheet, title: "Property manager reconciliations", body: "Buildium and AppFolio reports tied out to owner distributions, so you know what the PM collected and what actually reached your bank." },
+  { icon: Hammer, title: "Acquisition, rehab & refinance", body: "Purchase and settlement statements booked correctly, rehab spend proven from the bank, and refinance proceeds allocated by property." },
+  { icon: LineChart, title: "Property-level P&L and NOI", body: "Monthly accrual P&Ls per property and per entity, with rent, operating costs and debt service in the right place." },
+  { icon: Landmark, title: "Investor & lender reporting", body: "Clean, consistent packs for investors and lenders: cash invested, equity, rent rolls and borrowing base support." },
+  { icon: ShieldCheck, title: "Partnership & entity tax", body: "Year-end close and return-ready books for partnerships and LLCs, including rental schedules and depreciation." },
 ];
 
 const services = [
-  { title: "Payroll & PAYE", body: "Accurate, compliant payroll with full PAYE management for your team." },
-  { title: "VAT & bookkeeping", body: "VAT returns, Making Tax Digital compliance and day to day bookkeeping." },
-  { title: "CIS contractor payroll", body: "Specialist CIS payroll for construction contractors and subcontractors." },
-  { title: "Personal tax returns", body: "Self Assessment returns done with care and accuracy, every time." },
-  { title: "Financial reporting", body: "Clear monthly reports, reconciliations and profitability analysis." },
-  { title: "UK & Irish tax compliance", body: "Stay compliant with UK and Irish tax rules with expert guidance." },
-  { title: "US tax & accounting", body: "Cross-border accounting, US tax compliance and sales tax." },
-  { title: "E-commerce accounting", body: "Amazon, Shopify and online stores: inventory, VAT and profit." },
-  { title: "Part-time CFO", body: "Strategic financial oversight for growing businesses." },
+  { title: "Part-time CFO", body: "Strategic finance for growing businesses and investors: cash flow, funding, KPIs and decisions backed by numbers you can trust." },
+  { title: "Financial controller", body: "Month-end close, reconciliations, controls and reporting, run like an in-house finance function without the full-time cost." },
+  { title: "Real estate accounting", body: "Rental portfolios across multiple LLCs: property manager reconciliations, rehab and refinance accounting, and property-level P&Ls." },
+  { title: "Investor & lender reporting", body: "Investor statements, capital accounts and lender packs that reconcile to source, every time." },
+  { title: "Bookkeeping & reconciliations", body: "Bank, card and software feeds reconciled monthly, so the books are always ready when you need them." },
+  { title: "Payroll & PAYE", body: "Accurate, compliant payroll for your team in the UK and Ireland, including CIS for construction." },
+  { title: "VAT & sales tax", body: "UK VAT returns under Making Tax Digital, and US sales tax for businesses selling across states." },
+  { title: "Tax returns", body: "Corporation Tax, Self Assessment and US entity returns, prepared from clean, reconciled books." },
+  { title: "E-commerce accounting", body: "Amazon, Shopify and online stores: multi-channel reconciliation, inventory, VAT and margins." },
 ];
 
-const who = [
-  { title: "UK & Irish businesses", body: "Sole traders to limited companies: PAYE, VAT, Corporation Tax and Self Assessment." },
-  { title: "US businesses", body: "Cross-border accounting, US tax compliance, bookkeeping and sales tax." },
-  { title: "E-commerce sellers", body: "Amazon, Shopify and your own store, with multi-channel reconciliation." },
-  { title: "Contractors (CIS)", body: "CIS payroll, subcontractor payments, CIS returns and IR35 guidance." },
-  { title: "Freelancers", body: "Bookkeeping, Self Assessment and quarterly reviews as you grow." },
-  { title: "Agencies", body: "Project accounting, payroll, cash flow forecasting and VAT." },
+const regions = [
+  { name: "United States", body: "Rental portfolios, LLCs and partnerships. Property management software, refinance accounting and entity tax.", items: ["Real estate", "Entity returns", "Sales tax", "Lender reporting"], bg: INK },
+  { name: "United Kingdom", body: "Limited companies and sole traders, with HMRC filings handled end to end.", items: ["PAYE & RTI", "VAT & MTD", "Corporation Tax", "CIS returns"], bg: BLUE },
+  { name: "Ireland", body: "Payroll and tax compliance for Irish and cross-border businesses.", items: ["Payroll", "VAT returns", "Tax compliance", "Bookkeeping"], light: true },
+];
+
+const guides = [
+  {
+    tag: "UK tax",
+    title: "The VAT threshold is rolling, not annual",
+    points: [
+      "Registration is required once taxable turnover passes £90,000 in any rolling 12 months, checked at the end of every month.",
+      "You then have 30 days to tell HMRC. If you expect to pass £90,000 in the next 30 days alone, you must register straight away.",
+      "Registering late can mean paying VAT you never charged your customers.",
+    ],
+  },
+  {
+    tag: "Real estate",
+    title: "Rehab: capitalise it or expense it?",
+    points: [
+      "Work that improves, extends the life of or adapts a property is generally capitalised and depreciated.",
+      "Routine repairs that keep a property in working order are generally expensed in the year.",
+      "Getting the split right changes both your taxable profit and the value investors and lenders see.",
+    ],
+  },
+  {
+    tag: "Refinance",
+    title: "What lenders ask for before a refinance",
+    points: [
+      "A current rent roll and a trailing twelve month P&L for each property.",
+      "Debt service coverage: net operating income divided by annual debt service.",
+      "Proof of rehab spend and the original settlement statements, tied to the bank.",
+    ],
+  },
+  {
+    tag: "Affordable housing",
+    title: "Reconcile the two halves of every Section 8 rent",
+    points: [
+      "Rent arrives in two parts: the housing authority's payment and the tenant's own portion.",
+      "Reconcile each one monthly against the lease and the payment schedule.",
+      "Track abatements and rent changes promptly, so arrears are caught before they grow.",
+    ],
+  },
 ];
 
 const steps = [
-  { title: "Free 30 min call", body: "Tell us about your business and what is taking up your time." },
-  { title: "We get you up to date", body: "Cloud accounting set up, and anything outstanding caught up." },
-  { title: "Every month, handled", body: "Payroll, VAT and filings on time, with one account manager." },
+  { title: "Free 30 min call", body: "Tell us about your portfolio or business, your entities and what is not working today." },
+  { title: "Scope and catch up", body: "We agree the scope, connect to your software and bring the books up to date." },
+  { title: "Every month, closed", body: "Reconciled books, reports and filings on schedule, with one person accountable." },
 ];
 
-const plans = [
-  { name: "Sole Trader", price: "£150", features: ["Sole trader accounts", "Self Assessment tax return", "Quarterly bookkeeping reviews", "Dedicated account manager"] },
-  { name: "Limited Company", price: "£200", popular: true, features: ["Confirmation statement", "Financial statements", "Corporation Tax return", "Monthly bookkeeping", "Monthly payroll", "Dedicated account manager"] },
-  { name: "Ltd + VAT / E-commerce", price: "£250", features: ["Everything in Limited Company", "Quarterly VAT returns", "Multi-channel reconciliation", "International tax support", "US sales tax guidance", "Priority support"] },
+const engagements = [
+  { icon: FileSpreadsheet, title: "Bookkeeping & reconciliations", body: "Monthly books and reconciliations across your entities and software." },
+  { icon: Users, title: "Financial controller", body: "Close, controls, property-level reporting and investor packs.", featured: true },
+  { icon: LineChart, title: "Part-time CFO", body: "Strategy, cash flow, funding and refinance planning." },
 ];
 
-const display = "font-display font-semibold tracking-[-0.025em]";
-const btn = "inline-flex items-center justify-center min-h-[48px] px-6 rounded-[10px] font-semibold transition-colors";
+const Pill = ({ children }: { children: React.ReactNode }) => (
+  <p className="inline-block mb-4 rounded-full px-3.5 py-1 text-[13px] font-semibold" style={{ background: "#EAEEFF", color: BLUE }}>{children}</p>
+);
 
-const Logo = () => (
-  <a href="#top" className="flex items-center gap-2.5 text-ink" aria-label="OQRA home">
-    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
-      <rect width="30" height="30" rx="8" fill={COPPER} />
-      <path d="M9 18l6-6 6 6" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-    <span className="font-display font-bold tracking-[0.2em]">OQRA</span>
+const ArrowBtn = ({ label, big = false }: { label: string; big?: boolean }) => (
+  <a
+    href={BOOKING_URL}
+    target="_blank"
+    rel="noopener noreferrer"
+    className={`inline-flex items-center gap-3 bg-white font-semibold rounded-full pl-6 pr-1.5 ${big ? "min-h-[52px]" : "min-h-[48px]"} hover:shadow-lg transition-shadow`}
+    style={{ color: INK }}
+  >
+    {label}
+    <span className={`${big ? "w-10 h-10" : "w-9 h-9"} rounded-full flex items-center justify-center`} style={{ background: BLUE }}>
+      <ArrowUpRight className="w-4 h-4 text-white" aria-hidden="true" />
+    </span>
   </a>
 );
 
-const Index = () => (
-  <div className="bg-white text-ink">
-    <header className="max-w-[1200px] mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
-      <Logo />
-      <nav aria-label="Main" className="hidden md:flex gap-7 text-[15px]">
-        <a href="#services" className="text-slate hover:text-ink">Services</a>
-        <a href="#who" className="text-slate hover:text-ink">Who we help</a>
-        <a href="#pricing" className="text-slate hover:text-ink">Pricing</a>
-        <a href="#contact" className="text-slate hover:text-ink">Contact</a>
-      </nav>
-      <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={`${btn} min-h-[44px] px-5 text-[15px] text-white`} style={{ background: NAVY }}>
-        Book a free call
-      </a>
-    </header>
+const Index = () => {
+  const [svc, setSvc] = useState(0);
+  const cur = services[svc];
 
-    <main>
-      <section id="top" className="max-w-[1200px] mx-auto px-6 pt-16 pb-16 md:pt-[72px]">
-        <p className="text-sm font-semibold text-copper-dark mb-5">Payroll · Accounting · Tax for the UK, Ireland and the US</p>
-        <h1 className={`${display} max-w-[980px] text-[clamp(48px,7.2vw,96px)] leading-[0.98] tracking-[-0.035em]`}>
-          Your books, payroll and tax. Handled, every month.
-        </h1>
-        <div className="mt-10 flex flex-wrap gap-10 items-end justify-between">
-          <p className="max-w-[520px] text-[19px] text-slate">
-            Fixed monthly fees, fast replies and no judgement if you are behind. For sole traders, limited companies and online sellers.
+  return (
+    <div className="bg-white p-3" style={{ color: INK }}>
+      {/* HERO */}
+      <section id="top" className="rounded-[28px] text-white overflow-hidden pt-5 px-5" style={{ backgroundColor: BLUE, ...grid(64) }}>
+        <header className="max-w-[1000px] mx-auto bg-white rounded-full py-2 pr-2 pl-5 flex flex-wrap items-center justify-between gap-3 shadow-[0_8px_30px_rgba(5,15,80,0.18)]">
+          <a href="#top" className="flex items-center gap-2" style={{ color: INK }} aria-label="OQRA home">
+            <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="8" fill={BLUE} /><path d="M7.5 15.5l5.5-5.5 5.5 5.5" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <span className="font-extrabold text-[19px] tracking-[0.06em]">oqra</span>
+          </a>
+          <nav aria-label="Main" className="hidden md:flex gap-6 text-sm font-medium" style={{ color: "#3A4166" }}>
+            <a href="#real-estate" className="hover:text-[#1238F5]">Real estate</a>
+            <a href="#services" className="hover:text-[#1238F5]">Services</a>
+            <a href="#insights" className="hover:text-[#1238F5]">Insights</a>
+            <a href="#engage" className="hover:text-[#1238F5]">Work with us</a>
+          </nav>
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] px-5 rounded-full text-sm font-semibold text-white" style={{ background: BLUE }}>
+            Book a free call
+          </a>
+        </header>
+
+        <div className="max-w-[1180px] mx-auto px-5 pt-20 pb-16 md:pt-24 flex flex-wrap gap-10 items-end justify-between">
+          <div className="flex-[999_1_560px] min-w-0">
+            <p className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 mb-7 text-[13px] font-medium border" style={{ background: "rgba(255,255,255,0.14)", borderColor: "rgba(255,255,255,0.28)" }}>
+              <span className="w-[7px] h-[7px] rounded-full" style={{ background: "#7CF3C4" }} />
+              Real estate accounting · Financial controller · Part-time CFO
+            </p>
+            <h1 className="font-bold text-[clamp(44px,6.2vw,86px)] leading-none tracking-[-0.045em]">
+              Financial control for real estate investors <span className="font-normal" style={{ color: "#B9C6FF" }}>and growing businesses.</span>
+            </h1>
+          </div>
+          <div className="flex-[1_1_300px] min-w-0 max-w-[380px]">
+            <p className="text-[17px]" style={{ color: "#DDE3FF" }}>
+              Books, reconciliations and reporting for rental portfolios and the businesses behind them, across the UK, Ireland and the US.
+              <strong className="text-white font-bold"> The finance function you need, without the full-time hire.</strong>
+            </p>
+            <div className="mt-6"><ArrowBtn label="Book a free 30 min call" /></div>
+          </div>
+        </div>
+
+        {/* SOFTWARE MARQUEE */}
+        <div className="-mx-5 border-t py-6 overflow-hidden" style={{ borderColor: "rgba(255,255,255,0.18)" }}>
+          <p className="text-center text-xs font-semibold tracking-[0.12em] uppercase mb-4" style={{ color: "#B9C6FF" }}>Working inside the software you already use</p>
+          <div className="relative overflow-hidden" aria-label={`Software: ${software.join(", ")}`}>
+            <div className="marquee-track flex w-max gap-14 pr-14" aria-hidden="true">
+              {[...software, ...software].map((s, i) => (
+                <span key={i} className="text-[22px] font-bold tracking-[-0.02em] whitespace-nowrap" style={{ color: "#DDE3FF" }}>{s}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* STATEMENT */}
+      <section className="max-w-[1100px] mx-auto px-5 pt-28 pb-10 text-center">
+        <p className="text-[clamp(26px,3.4vw,44px)] leading-[1.25] tracking-[-0.03em]" style={{ color: "#6A7096" }}>
+          Hands-on experience across <span className="font-extrabold" style={{ color: INK }}>400+ rental properties</span> and{" "}
+          <span className="font-extrabold" style={{ color: INK }}>18+ LLCs</span>, from <span className="font-extrabold" style={{ color: BLUE }}>purchase and rehab to refinance</span>.
+        </p>
+      </section>
+
+      {/* REAL ESTATE */}
+      <section id="real-estate" className="max-w-[1180px] mx-auto px-5 pt-20 pb-10">
+        <div className="text-center">
+          <Pill>Real estate accounting</Pill>
+          <h2 className="text-[clamp(34px,4.4vw,56px)] leading-[1.08] tracking-[-0.04em]"><strong className="font-extrabold">Built for</strong> rental portfolios</h2>
+          <p className="mt-4 mx-auto max-w-[620px]" style={{ color: "#5A6080" }}>
+            Single-family and multifamily portfolios held across multiple LLCs, run through property managers. We keep every entity, property and dollar accounted for.
           </p>
-          <div className="flex flex-wrap gap-3">
-            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={`${btn} text-white hover:opacity-90`} style={{ background: COPPER }}>
-              Book a free 30 min call
-            </a>
-            <a href="#pricing" className={`${btn} border border-line-strong hover:border-ink`}>See pricing</a>
-          </div>
         </div>
-        <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden">
-          {stats.map((s) => (
-            <div key={s.small} className="bg-white p-6">
-              <p className={`${display} text-[30px] leading-tight`}>{s.big}</p>
-              <p className="mt-1 text-sm text-slate">{s.small}</p>
+        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {realEstate.map((r) => (
+            <div key={r.title} className="rounded-3xl p-7" style={{ background: "#F4F6FC" }}>
+              <span className="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style={{ background: "#EAEEFF" }}>
+                <r.icon className="w-5 h-5" style={{ color: BLUE }} aria-hidden="true" />
+              </span>
+              <h3 className="text-[19px] font-bold tracking-[-0.01em] mb-1.5">{r.title}</h3>
+              <p className="text-[15px]" style={{ color: "#4A5070" }}>{r.body}</p>
             </div>
           ))}
         </div>
-      </section>
 
-      <section id="services" className="bg-mist">
-        <div className="max-w-[1200px] mx-auto px-6 py-24">
-          <div className="flex flex-wrap justify-between items-end gap-6">
-            <h2 className={`${display} max-w-[640px] text-[clamp(34px,4.4vw,52px)] leading-[1.05]`}>Everything your finance function needs.</h2>
-            <p className="max-w-[380px] text-slate">One accountant across payroll, bookkeeping, VAT and tax, in the UK, Ireland and the US.</p>
+        {/* AFFORDABLE HOUSING CALLOUT */}
+        <div className="mt-3 rounded-3xl text-white p-8 md:p-12 flex flex-wrap gap-8 items-center justify-between" style={{ backgroundColor: INK, ...grid(40, 0.06) }}>
+          <div className="flex-[999_1_480px] min-w-0">
+            <p className="text-sm font-semibold mb-3" style={{ color: "#B9C6FF" }}>Affordable housing</p>
+            <h3 className="text-[clamp(26px,3vw,38px)] font-bold tracking-[-0.03em] leading-tight">Section 8 and affordable portfolios, reconciled properly.</h3>
+            <p className="mt-3 max-w-[620px]" style={{ color: "#C8D2FF" }}>
+              Housing authority payments and tenant portions tracked separately, rent changes and abatements followed up, and property managers held to account for what they collect.
+            </p>
           </div>
-          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {services.map((s, i) => (
-              <div key={s.title} className="bg-white border border-line rounded-2xl p-7">
-                <p className="text-[13px] font-semibold text-copper-dark mb-4">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className={`${display} text-xl tracking-[-0.01em] mb-1.5`}>{s.title}</h3>
-                <p className="text-[15px] text-slate">{s.body}</p>
-              </div>
-            ))}
-          </div>
+          <div className="flex-[1_1_240px] min-w-0 flex md:justify-end"><ArrowBtn label="Talk to us" /></div>
         </div>
       </section>
 
-      <section id="who" className="max-w-[1200px] mx-auto px-6 py-24">
-        <h2 className={`${display} text-[clamp(34px,4.4vw,52px)] leading-[1.05]`}>Who we work with</h2>
-        <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 border-t border-line">
-          {who.map((w) => (
-            <div key={w.title} className="py-7 pr-7 border-b border-line">
-              <h3 className={`${display} text-xl mb-1.5`}>{w.title}</h3>
-              <p className="text-[15px] text-slate">{w.body}</p>
+      {/* SERVICES ACCORDION */}
+      <section id="services" className="max-w-[1180px] mx-auto px-5 pt-24 pb-10">
+        <div className="text-center">
+          <Pill>Services</Pill>
+          <h2 className="text-[clamp(34px,4.4vw,56px)] leading-[1.08] tracking-[-0.04em]"><strong className="font-extrabold">Everything</strong> your finance function needs</h2>
+        </div>
+        <div className="mt-14 flex flex-wrap gap-6 items-stretch">
+          <div className="flex-[1_1_420px] min-w-0 rounded-3xl text-white p-9 flex flex-col justify-between min-h-[380px]" style={{ backgroundColor: BLUE, ...grid(40) }}>
+            <div>
+              <p className="text-sm font-semibold mb-4" style={{ color: "#B9C6FF" }}>{String(svc + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}</p>
+              <h3 className="text-[34px] font-bold tracking-[-0.03em] leading-[1.1] mb-3">{cur.title}</h3>
+              <p className="text-[17px]" style={{ color: "#DDE3FF" }}>{cur.body}</p>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="max-w-[1200px] mx-auto px-6 pb-24">
-        <div className="text-white rounded-3xl p-8 md:p-16" style={gridPattern}>
-          <h2 className={`${display} text-[clamp(30px,3.8vw,44px)]`}>How it works</h2>
-          <ol className="mt-10 grid md:grid-cols-3 gap-8">
-            {steps.map((s, i) => (
-              <li key={s.title}>
-                <p className={`${display} text-[56px] leading-none mb-3`} style={{ color: "#F2B48A" }}>0{i + 1}</p>
-                <h3 className="font-body text-[19px] font-semibold mb-1.5">{s.title}</h3>
-                <p style={{ color: "#D2DAF7" }}>{s.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section id="pricing" className="bg-mist">
-        <div className="max-w-[1200px] mx-auto px-6 py-24">
-          <h2 className={`${display} text-[clamp(34px,4.4vw,52px)] leading-[1.05]`}>Simple monthly pricing</h2>
-          <p className="mt-3 text-slate">Fixed fees. No hidden extras. Change plan as you grow.</p>
-          <div className="mt-12 grid md:grid-cols-3 gap-4 items-stretch">
-            {plans.map((p) => (
-              <div
-                key={p.name}
-                className={`rounded-2xl p-8 flex flex-col border ${p.popular ? "text-white" : "bg-white border-line"}`}
-                style={p.popular ? { ...gridPattern, borderColor: NAVY } : undefined}
-              >
-                <div className="flex items-center justify-between gap-3 min-h-[28px]">
-                  <h3 className="font-body text-[17px] font-semibold">{p.name}</h3>
-                  {p.popular && <span className="text-xs font-semibold text-white px-2.5 py-1 rounded-md" style={{ background: COPPER }}>Most popular</span>}
-                </div>
-                <p className="mt-5">
-                  <span className={`${display} text-[56px] tracking-[-0.03em]`}>{p.price}</span>
-                  <span style={{ color: p.popular ? "#D2DAF7" : undefined }} className={p.popular ? "" : "text-slate"}> / month</span>
-                </p>
-                <ul className="mt-6 mb-8 flex flex-col gap-2.5 flex-grow text-[15px]">
-                  {p.features.map((f) => (
-                    <li key={f} className="flex gap-2.5 items-start">
-                      <Check className="w-[18px] h-[18px] flex-shrink-0 mt-[3px]" style={{ color: COPPER }} aria-hidden="true" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${btn} ${p.popular ? "text-white hover:opacity-90" : "border border-line-strong hover:border-ink"}`}
-                  style={p.popular ? { background: COPPER } : undefined}
+            <div className="mt-7"><ArrowBtn label="Talk to us" /></div>
+          </div>
+          <div className="flex-[1_1_420px] min-w-0 flex flex-col">
+            {services.map((s, i) => {
+              const on = i === svc;
+              return (
+                <button
+                  key={s.title}
+                  type="button"
+                  onClick={() => setSvc(i)}
+                  aria-pressed={on}
+                  className="flex justify-between items-center gap-3 w-full min-h-[56px] px-1 border-b text-left text-lg"
+                  style={{ borderColor: "#E6E9F2", fontWeight: on ? 700 : 500, color: on ? BLUE : INK }}
                 >
-                  Get started
-                </a>
-              </div>
-            ))}
+                  <span className="inline-flex items-center gap-3.5">
+                    <span className="w-[34px] h-[34px] rounded-[10px] inline-flex items-center justify-center text-[13px] font-bold" style={on ? { background: BLUE, color: "#fff" } : { background: "#EAEEFF", color: BLUE }}>
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    {s.title}
+                  </span>
+                  <span aria-hidden="true" className="text-[22px] font-normal" style={{ color: BLUE }}>{on ? "−" : "+"}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <section id="contact" className="max-w-[1200px] mx-auto px-6 py-28 text-center">
-        <h2 className={`${display} mx-auto max-w-[820px] text-[clamp(40px,5.6vw,72px)] leading-none tracking-[-0.035em]`}>
-          Ready to stop worrying about deadlines?
-        </h2>
-        <p className="mt-5 mx-auto max-w-[520px] text-lg text-slate">
-          Book a free 30 minute call. We will tell you exactly what you need and what it costs.
-        </p>
-        <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={`${btn} mt-8 px-8 text-white hover:opacity-90`} style={{ background: COPPER }}>
-          Book a free call
-        </a>
-        <p className="mt-7 text-[15px] text-slate">
-          <a href="mailto:omar@oqra.uk" className="text-copper-dark hover:underline">omar@oqra.uk</a> ·{" "}
-          <a href="tel:+447735649173" className="text-copper-dark hover:underline">+44 7735 649173</a> · London, UK
-        </p>
+      {/* COVERAGE */}
+      <section id="coverage" className="max-w-[1180px] mx-auto px-5 pt-24 pb-10">
+        <div className="text-center">
+          <Pill>Coverage</Pill>
+          <h2 className="text-[clamp(34px,4.4vw,56px)] leading-[1.08] tracking-[-0.04em]"><strong className="font-extrabold">Local expertise</strong> in three markets</h2>
+        </div>
+        <div className="mt-12 grid md:grid-cols-3 gap-3">
+          {regions.map((r) => (
+            <div
+              key={r.name}
+              className="rounded-3xl p-8 min-h-[400px] flex flex-col justify-end"
+              style={r.light ? { background: "#EAEEFF", color: INK } : { backgroundColor: r.bg, ...grid(40, 0.06), color: "#fff" }}
+            >
+              <h3 className="text-[38px] font-bold tracking-[-0.04em] leading-none mb-2.5">{r.name}</h3>
+              <p className="text-[15px] mb-7" style={{ color: r.light ? "#3A4166" : "#C8D2FF" }}>{r.body}</p>
+              <div className="grid grid-cols-2 gap-2">
+                {r.items.map((i) => (
+                  <div
+                    key={i}
+                    className="rounded-2xl p-3.5 text-sm font-semibold min-h-[64px] flex items-end"
+                    style={r.light ? { background: "#fff" } : { background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)" }}
+                  >
+                    {i}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
-    </main>
 
-    <footer className="border-t border-line pb-20 md:pb-0">
-      <div className="max-w-[1200px] mx-auto px-6 py-7 flex flex-wrap justify-between gap-3 text-sm text-slate">
-        <span>© {new Date().getFullYear()} OQRA. Payroll &amp; Accounting.</span>
-        <span className="flex flex-wrap gap-5">
-          <a href="https://www.linkedin.com/company/110583454/" target="_blank" rel="noopener noreferrer" className="hover:text-ink">LinkedIn</a>
-          <span>Serving the UK, Ireland and the US</span>
-        </span>
-      </div>
-    </footer>
+      {/* INSIGHTS */}
+      <section id="insights" className="max-w-[1180px] mx-auto px-5 pt-24 pb-10">
+        <div className="flex flex-wrap justify-between items-end gap-6">
+          <div>
+            <Pill>Insights</Pill>
+            <h2 className="text-[clamp(34px,4.4vw,56px)] leading-[1.08] tracking-[-0.04em]"><strong className="font-extrabold">Worth knowing</strong> before it costs you</h2>
+          </div>
+          <p className="max-w-[380px]" style={{ color: "#5A6080" }}>Short, practical notes from the work we do every month. General guidance only; speak to us about your situation.</p>
+        </div>
+        <div className="mt-12 grid md:grid-cols-2 gap-3">
+          {guides.map((g) => (
+            <article key={g.title} className="rounded-3xl p-8 border" style={{ borderColor: "#E6E9F2" }}>
+              <p className="text-[13px] font-semibold mb-3" style={{ color: BLUE }}>{g.tag}</p>
+              <h3 className="text-[24px] font-bold tracking-[-0.025em] leading-tight mb-5">{g.title}</h3>
+              <ol className="flex flex-col gap-3">
+                {g.points.map((p, i) => (
+                  <li key={i} className="flex gap-3 text-[15px]" style={{ color: "#3A4166" }}>
+                    <span className="flex-shrink-0 w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center mt-0.5" style={{ background: "#EAEEFF", color: BLUE }}>{i + 1}</span>
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ol>
+            </article>
+          ))}
+        </div>
+      </section>
 
-    <MobileCtaBar />
-  </div>
-);
+      {/* HOW IT WORKS */}
+      <section className="max-w-[1180px] mx-auto px-5 pt-24 pb-10">
+        <div className="text-center">
+          <Pill>How it works</Pill>
+          <h2 className="text-[clamp(34px,4.4vw,56px)] leading-[1.08] tracking-[-0.04em]"><strong className="font-extrabold">Three steps</strong> to clean numbers</h2>
+        </div>
+        <ol className="mt-12 grid md:grid-cols-3 gap-3">
+          {steps.map((s, i) => (
+            <li key={s.title} className="rounded-3xl p-8" style={{ background: "#F4F6FC" }}>
+              <p className="text-[48px] font-extrabold tracking-[-0.05em] leading-none mb-4" style={{ color: BLUE }}>0{i + 1}</p>
+              <h3 className="text-[19px] font-bold mb-1.5">{s.title}</h3>
+              <p className="text-[15px]" style={{ color: "#4A5070" }}>{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* ENGAGEMENT / AFFORDABILITY */}
+      <section id="engage" className="max-w-[1180px] mx-auto px-5 pt-24 pb-10">
+        <div className="text-center">
+          <Pill>Work with us</Pill>
+          <h2 className="text-[clamp(34px,4.4vw,56px)] leading-[1.08] tracking-[-0.04em]"><strong className="font-extrabold">Affordable,</strong> and scoped to your portfolio</h2>
+          <p className="mt-4 mx-auto max-w-[620px]" style={{ color: "#5A6080" }}>
+            No one-size packages. We price each engagement on your entities, properties and the work involved, so you pay for what you actually need, and a fraction of a full-time finance hire.
+          </p>
+        </div>
+        <div className="mt-12 grid md:grid-cols-3 gap-3 items-stretch">
+          {engagements.map((e) => (
+            <div
+              key={e.title}
+              className="rounded-3xl p-8 flex flex-col"
+              style={e.featured ? { backgroundColor: BLUE, ...grid(40), color: "#fff" } : { background: "#F4F6FC" }}
+            >
+              <span className="w-11 h-11 rounded-xl flex items-center justify-center mb-6" style={{ background: e.featured ? "rgba(255,255,255,0.15)" : "#EAEEFF" }}>
+                <e.icon className="w-5 h-5" style={{ color: e.featured ? "#fff" : BLUE }} aria-hidden="true" />
+              </span>
+              <h3 className="text-[22px] font-bold tracking-[-0.02em] mb-2">{e.title}</h3>
+              <p className="flex-grow text-[15px] mb-7" style={{ color: e.featured ? "#DDE3FF" : "#4A5070" }}>{e.body}</p>
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[50px] rounded-full flex items-center justify-center font-bold"
+                style={e.featured ? { background: "#fff", color: BLUE } : { background: BLUE, color: "#fff" }}
+              >
+                Get a quote
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section id="contact" className="pt-24">
+        <div className="rounded-[28px] text-white text-center px-6 py-[clamp(48px,7vw,96px)]" style={{ backgroundColor: BLUE, ...grid(64) }}>
+          <h2 className="mx-auto max-w-[860px] text-[clamp(38px,5.4vw,74px)] leading-[1.02] tracking-[-0.045em]">
+            Get a <strong className="font-extrabold">head start</strong> on your numbers
+          </h2>
+          <p className="mt-5 mx-auto max-w-[540px] text-lg" style={{ color: "#DDE3FF" }}>
+            A free 30 minute call. Tell us about your portfolio or business and we will tell you what you need.
+          </p>
+          <div className="mt-8"><ArrowBtn label="Book a free call" big /></div>
+          <p className="mt-7 text-[15px]" style={{ color: "#DDE3FF" }}>
+            <a href="mailto:omar@oqra.uk" className="text-white hover:underline">omar@oqra.uk</a> ·{" "}
+            <a href="tel:+447735649173" className="text-white hover:underline">+44 7735 649173</a> · London, UK
+          </p>
+        </div>
+        <footer className="pt-6 pb-20 md:pb-3 px-3 flex flex-wrap justify-between gap-3 text-sm" style={{ color: "#5A6080" }}>
+          <span>© {new Date().getFullYear()} OQRA. Accounting, financial control &amp; part-time CFO.</span>
+          <span className="flex gap-5">
+            <a href="https://www.linkedin.com/company/110583454/" target="_blank" rel="noopener noreferrer" className="hover:text-[#1238F5]">LinkedIn</a>
+            <span>UK · Ireland · US</span>
+          </span>
+        </footer>
+      </section>
+
+      <MobileCtaBar />
+    </div>
+  );
+};
 
 export default Index;

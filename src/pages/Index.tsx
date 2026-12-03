@@ -232,7 +232,7 @@ const Index = () => {
       <section id="top" className="rounded-[28px] text-white overflow-hidden pt-5 px-5 min-h-[calc(100svh-24px)] flex flex-col" style={{ backgroundColor: BLUE, ...grid(64) }}>
         <div className="h-[60px]" aria-hidden="true" />
         <div className="fixed top-5 inset-x-0 z-50 px-5 pointer-events-none">
-        <header className={`pointer-events-auto max-w-[1200px] mx-auto rounded-full border border-white/20 py-2 pr-2 pl-5 sm:pl-6 flex items-center justify-between gap-2 sm:gap-3 backdrop-blur-md transition-all duration-300 ${scrolled ? "bg-[#1238F5]/90 shadow-[0_10px_30px_rgba(5,15,80,0.25)]" : "bg-white/[0.04]"}`}>
+        <header className={`pointer-events-auto max-w-[1400px] mx-auto rounded-full border border-white/20 py-2 pr-2 pl-5 sm:pl-6 flex items-center justify-between gap-2 sm:gap-3 backdrop-blur-md transition-all duration-300 ${scrolled ? "bg-[#1238F5]/90 shadow-[0_10px_30px_rgba(5,15,80,0.25)]" : "bg-white/[0.04]"}`}>
           <a href="#top" className="flex items-center min-h-[44px]" aria-label="OQRA Accountants home">
             <Wordmark color="#FFFFFF" dot={INK} />
             <span className="ml-1.5 sm:ml-2 text-[10px] min-[400px]:text-[11px] sm:text-[13px] font-semibold tracking-[0.04em] sm:tracking-[0.08em] uppercase transition-colors duration-300" style={{ color: "#C8D2FF" }}>Accountants</span>
@@ -291,7 +291,7 @@ const Index = () => {
       </section>
 
       {/* OUR STATS */}
-      <section className="max-w-[1180px] mx-auto px-5 pt-24 pb-6">
+      <section className="w-full px-5 sm:px-[clamp(20px,calc(5vw+20px),152px)] pt-24 pb-6">
         <p className="text-center text-[clamp(22px,2.6vw,32px)] leading-snug tracking-[-0.03em] mb-12" style={{ color: "#6A7096" }}>
           Hands-on experience <span className="font-extrabold" style={{ color: BLUE }}>from purchase and rehab to refinance</span>.
         </p>
@@ -306,7 +306,7 @@ const Index = () => {
       </section>
 
       {/* REAL ESTATE */}
-      <section id="real-estate" className="max-w-[1180px] mx-auto px-5 pt-20 pb-10">
+      <section id="real-estate" className="w-full px-5 sm:px-[clamp(20px,calc(5vw+20px),152px)] pt-20 pb-10">
         <div className="text-center">
           <Pill>Real estate accounting</Pill>
           <h2 className="text-[clamp(34px,4.4vw,56px)] leading-[1.08] tracking-[-0.04em]"><strong className="font-extrabold">Built for</strong> rental portfolios</h2>
@@ -340,7 +340,7 @@ const Index = () => {
       </section>
 
       {/* SERVICES ACCORDION */}
-      <section id="services" className="max-w-[1180px] mx-auto px-5 pt-24 pb-10">
+      <section id="services" className="w-full px-5 sm:px-[clamp(20px,calc(5vw+20px),152px)] pt-24 pb-10">
         <div className="text-center">
           <Pill>Services</Pill>
           <h2 className="text-[clamp(34px,4.4vw,56px)] leading-[1.08] tracking-[-0.04em]"><strong className="font-extrabold">Everything</strong> your finance function needs</h2>
@@ -381,7 +381,7 @@ const Index = () => {
       </section>
 
       {/* COVERAGE */}
-      <section id="coverage" className="max-w-[1240px] mx-auto px-5 pt-24 pb-10">
+      <section id="coverage" className="w-full px-5 sm:px-[clamp(20px,calc(5vw+20px),152px)] pt-24 pb-10">
         <div className="text-center">
           <Pill>Coverage</Pill>
           <h2 className="text-[clamp(34px,4.4vw,56px)] leading-[1.08] tracking-[-0.04em]"><strong className="font-extrabold">Local expertise</strong> in three markets</h2>
@@ -435,7 +435,7 @@ const Index = () => {
       </section>
 
       {/* INSIGHTS */}
-      <section id="insights" className="max-w-[1180px] mx-auto px-5 pt-24 pb-10">
+      <section id="insights" className="w-full px-5 sm:px-[clamp(20px,calc(5vw+20px),152px)] pt-24 pb-10">
         <div className="flex flex-wrap justify-between items-end gap-6">
           <div>
             <Pill>Insights</Pill>
@@ -463,7 +463,7 @@ const Index = () => {
 
       {/* NEWS */}
       <section id="news" className="pt-24 pb-10">
-        <div className="max-w-[1180px] mx-auto px-5 flex flex-wrap justify-between items-end gap-6">
+        <div className="w-full px-5 sm:px-[clamp(20px,calc(5vw+20px),152px)] flex flex-wrap justify-between items-end gap-6">
           <h2 className="text-[clamp(34px,4.4vw,56px)] leading-[1.05] tracking-[-0.04em]"><strong className="font-extrabold">Latest news</strong><br />&amp; updates</h2>
           <p className="max-w-[420px]" style={{ color: "#5A6080" }}>Tax and accounting changes that matter to landlords, investors and growing businesses in the UK, Ireland and the US.</p>
           <div className="flex items-center gap-3">
@@ -478,7 +478,7 @@ const Index = () => {
             </button>
           </div>
         </div>
-        <div ref={newsRef} className="mt-12 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ paddingInline: "max(20px, calc((100vw - 1180px) / 2))", scrollPaddingInline: "max(20px, calc((100vw - 1180px) / 2))" }}>
+        <div ref={newsRef} className="mt-12 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ paddingInline: "clamp(20px, calc(5vw + 20px), 152px)", scrollPaddingInline: "clamp(20px, calc(5vw + 20px), 152px)" }}>
           {news.map((n) => (
             <a key={n.title} href={n.url} target="_blank" rel="noopener noreferrer" className="group snap-start shrink-0 w-[300px] sm:w-[380px]">
               <div className="relative rounded-[28px] h-[400px] sm:h-[460px] overflow-hidden text-white p-8 flex flex-col justify-between transition-transform duration-300 group-hover:-translate-y-1" style={{ backgroundColor: n.bg, ...grid(40, 0.08) }}>
@@ -505,7 +505,7 @@ const Index = () => {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="max-w-[1180px] mx-auto px-5 pt-24 pb-10">
+      <section className="w-full px-5 sm:px-[clamp(20px,calc(5vw+20px),152px)] pt-24 pb-10">
         <div className="text-center">
           <Pill>How it works</Pill>
           <h2 className="text-[clamp(34px,4.4vw,56px)] leading-[1.08] tracking-[-0.04em]"><strong className="font-extrabold">Three steps</strong> to clean numbers</h2>
@@ -522,7 +522,7 @@ const Index = () => {
       </section>
 
       {/* ENGAGEMENT / AFFORDABILITY */}
-      <section id="engage" className="max-w-[1180px] mx-auto px-5 pt-24 pb-10">
+      <section id="engage" className="w-full px-5 sm:px-[clamp(20px,calc(5vw+20px),152px)] pt-24 pb-10">
         <div className="text-center">
           <Pill>Work with us</Pill>
           <h2 className="text-[clamp(34px,4.4vw,56px)] leading-[1.08] tracking-[-0.04em]"><strong className="font-extrabold">Affordable,</strong> and scoped to your portfolio</h2>

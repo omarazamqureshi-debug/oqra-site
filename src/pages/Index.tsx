@@ -141,10 +141,14 @@ const Index = () => {
 
         <div className="max-w-[1180px] mx-auto px-5 pt-20 pb-16 md:pt-24 flex flex-wrap gap-10 items-end justify-between">
           <div className="flex-[999_1_560px] min-w-0">
-            <p className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 mb-7 text-[13px] font-medium border" style={{ background: "rgba(255,255,255,0.14)", borderColor: "rgba(255,255,255,0.28)" }}>
-              <span className="w-[7px] h-[7px] rounded-full" style={{ background: "#7CF3C4" }} />
-              Real estate accounting · Financial controller · Part-time CFO
-            </p>
+            <div className="flex flex-wrap gap-2 mb-7">
+              {["UK, Ireland & US accountants", "Real estate", "Accounts, payroll & tax", "Financial controller", "Part-time CFO"].map((t, i) => (
+                <span key={t} className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium border" style={{ background: "rgba(255,255,255,0.14)", borderColor: "rgba(255,255,255,0.28)" }}>
+                  {i === 0 && <span className="w-[7px] h-[7px] rounded-full" style={{ background: "#7CF3C4" }} />}
+                  {t}
+                </span>
+              ))}
+            </div>
             <h1 className="font-bold text-[clamp(44px,6.2vw,86px)] leading-none tracking-[-0.045em]">
               Financial control for real estate investors <span className="font-normal" style={{ color: "#B9C6FF" }}>and growing businesses.</span>
             </h1>

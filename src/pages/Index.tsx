@@ -34,9 +34,46 @@ const services = [
 ];
 
 const regions = [
-  { name: "United States", body: "Rental portfolios, LLCs and partnerships. Property management software, refinance accounting and entity tax.", items: ["Real estate", "Entity returns", "Sales tax", "Lender reporting"], bg: INK },
-  { name: "United Kingdom", body: "Limited companies and sole traders, with HMRC filings handled end to end.", items: ["PAYE & RTI", "VAT & MTD", "Corporation Tax", "CIS returns"], bg: BLUE },
-  { name: "Ireland", body: "Payroll and tax compliance for Irish and cross-border businesses.", items: ["Payroll", "VAT returns", "Tax compliance", "Bookkeeping"], light: true },
+  {
+    name: "United States",
+    short: "US",
+    body: "Rental portfolios, LLCs and partnerships: property management software, rehab and refinance accounting, investor reporting and entity tax.",
+    stats: [
+      { big: "45.9M", label: "Renter-occupied homes in the US" },
+      { big: "1 in 3", label: "US households rent their home" },
+      { big: "22.7M", label: "Cost-burdened renter households, a record high" },
+    ],
+    bg: INK,
+  },
+  {
+    name: "United Kingdom",
+    short: "UK",
+    body: "Limited companies, sole traders and landlords, with HMRC filings handled end to end: payroll, VAT, Corporation Tax and Self Assessment.",
+    stats: [
+      { big: "£90k", label: "VAT registration threshold, on a rolling 12 months" },
+      { big: "864k", label: "Sole traders and landlords brought into Making Tax Digital from April 2026" },
+      { big: "£20k", label: "MTD for Income Tax threshold from April 2028" },
+    ],
+    bg: BLUE,
+  },
+  {
+    name: "Ireland",
+    short: "Ireland",
+    body: "Payroll, VAT and tax compliance for Irish and cross-border businesses, including property owners.",
+    stats: [
+      { big: "€42.5k", label: "VAT registration threshold for services" },
+      { big: "€85k", label: "VAT registration threshold for goods" },
+      { big: "Nil", label: "VAT threshold for property transactions" },
+    ],
+    bg: "#0B1F8F",
+  },
+];
+
+const ourStats = [
+  { big: "400+", label: "Rental properties accounted for" },
+  { big: "18+", label: "LLCs and partnerships" },
+  { big: "3", label: "Countries: UK, Ireland, US" },
+  { big: "1", label: "Accountable point of contact" },
 ];
 
 const guides = [
@@ -118,6 +155,7 @@ const ArrowBtn = ({ label, big = false }: { label: string; big?: boolean }) => (
 
 const Index = () => {
   const [svc, setSvc] = useState(0);
+  const [region, setRegion] = useState(0);
   const cur = services[svc];
 
   return (
@@ -175,12 +213,19 @@ const Index = () => {
         </div>
       </section>
 
-      {/* STATEMENT */}
-      <section className="max-w-[1100px] mx-auto px-5 pt-28 pb-10 text-center">
-        <p className="text-[clamp(26px,3.4vw,44px)] leading-[1.25] tracking-[-0.03em]" style={{ color: "#6A7096" }}>
-          Hands-on experience across <span className="font-extrabold" style={{ color: INK }}>400+ rental properties</span> and{" "}
-          <span className="font-extrabold" style={{ color: INK }}>18+ LLCs</span>, from <span className="font-extrabold" style={{ color: BLUE }}>purchase and rehab to refinance</span>.
+      {/* OUR STATS */}
+      <section className="max-w-[1180px] mx-auto px-5 pt-24 pb-6">
+        <p className="text-center text-[clamp(22px,2.6vw,32px)] leading-snug tracking-[-0.03em] mb-12" style={{ color: "#6A7096" }}>
+          Hands-on experience <span className="font-extrabold" style={{ color: BLUE }}>from purchase and rehab to refinance</span>.
         </p>
+        <div className="grid grid-cols-2 lg:grid-cols-4 border-y" style={{ borderColor: "#E6E9F2" }}>
+          {ourStats.map((st, i) => (
+            <div key={st.label} className={`py-9 px-6 ${i % 2 === 1 ? "border-l" : ""} ${i >= 2 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`} style={{ borderColor: "#E6E9F2" }}>
+              <p className="text-[clamp(48px,6vw,80px)] font-extrabold leading-none tracking-[-0.05em]" style={{ color: i === 0 ? BLUE : INK }}>{st.big}</p>
+              <p className="mt-3 text-[15px] font-medium" style={{ color: "#4A5070" }}>{st.label}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* REAL ESTATE */}
@@ -259,34 +304,57 @@ const Index = () => {
       </section>
 
       {/* COVERAGE */}
-      <section id="coverage" className="max-w-[1180px] mx-auto px-5 pt-24 pb-10">
+      <section id="coverage" className="max-w-[1240px] mx-auto px-5 pt-24 pb-10">
         <div className="text-center">
           <Pill>Coverage</Pill>
           <h2 className="text-[clamp(34px,4.4vw,56px)] leading-[1.08] tracking-[-0.04em]"><strong className="font-extrabold">Local expertise</strong> in three markets</h2>
+          <p className="mt-4 mx-auto max-w-[600px]" style={{ color: "#5A6080" }}>UK, Irish and US accountants under one roof, for every service on this page.</p>
         </div>
-        <div className="mt-12 grid md:grid-cols-3 gap-3">
-          {regions.map((r) => (
-            <div
-              key={r.name}
-              className="rounded-3xl p-8 min-h-[400px] flex flex-col justify-end"
-              style={r.light ? { background: "#EAEEFF", color: INK } : { backgroundColor: r.bg, ...grid(40, 0.06), color: "#fff" }}
-            >
-              <h3 className="text-[38px] font-bold tracking-[-0.04em] leading-none mb-2.5">{r.name}</h3>
-              <p className="text-[15px] mb-7" style={{ color: r.light ? "#3A4166" : "#C8D2FF" }}>{r.body}</p>
-              <div className="grid grid-cols-2 gap-2">
-                {r.items.map((i) => (
-                  <div
-                    key={i}
-                    className="rounded-2xl p-3.5 text-sm font-semibold min-h-[64px] flex items-end"
-                    style={r.light ? { background: "#fff" } : { background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.2)" }}
-                  >
-                    {i}
+        <div className="mt-12 flex flex-col lg:flex-row gap-3 lg:h-[560px]">
+          {regions.map((r, i) => {
+            const open = i === region;
+            return (
+              <div
+                key={r.name}
+                onMouseEnter={() => setRegion(i)}
+                className={`relative rounded-[28px] overflow-hidden text-white transition-[flex-grow] duration-500 ease-out ${open ? "lg:flex-[3.2]" : "lg:flex-1"}`}
+                style={{ backgroundColor: r.bg, ...grid(40, 0.07) }}
+              >
+                <button
+                  type="button"
+                  onClick={() => setRegion(i)}
+                  aria-expanded={open}
+                  className="absolute inset-0 w-full h-full lg:block hidden"
+                  aria-label={`Show ${r.name}`}
+                />
+                <div className={`relative h-full flex flex-col justify-end p-8 md:p-10 ${open ? "" : "lg:pointer-events-none"}`}>
+                  <h3 className="text-[clamp(34px,3.4vw,48px)] font-bold tracking-[-0.04em] leading-none">
+                    <span className={open ? "" : "lg:hidden"}>{r.name}</span>
+                    {!open && <span className="hidden lg:inline">{r.short}</span>}
+                  </h3>
+                  <div className={`${open ? "lg:opacity-100 lg:max-h-[600px]" : "lg:opacity-0 lg:max-h-0"} transition-all duration-500 overflow-hidden`}>
+                    <p className="mt-4 max-w-[520px] text-[16px]" style={{ color: "#DDE3FF" }}>{r.body}</p>
+                    <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-2.5 max-w-[720px]">
+                      {r.stats.map((st) => (
+                        <div key={st.label} className="rounded-2xl p-5 min-h-[104px] sm:min-h-[150px] flex flex-col justify-between backdrop-blur-sm" style={{ background: "rgba(255,255,255,0.12)", border: "1px solid rgba(255,255,255,0.22)" }}>
+                          <p className="text-[34px] font-semibold tracking-[-0.04em] leading-none">{st.big}</p>
+                          <p className="mt-6 text-[13px] font-medium leading-snug" style={{ color: "#E4E9FF" }}>{st.label}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="relative z-10 mt-7 inline-flex items-center gap-2.5 font-semibold text-white">
+                      Talk to us about {r.name === "United States" ? "the US" : r.name === "United Kingdom" ? "the UK" : "Ireland"}
+                      <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center"><ArrowUpRight className="w-4 h-4" style={{ color: BLUE }} aria-hidden="true" /></span>
+                    </a>
                   </div>
-                ))}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
+        <p className="mt-4 text-xs" style={{ color: "#7A809E" }}>
+          Sources: U.S. Census Bureau Housing Vacancy Survey, Q4 2025; Congressional Research Service; Harvard Joint Center for Housing Studies, 2024 data; HMRC and GOV.UK; Irish Revenue and EU SME VAT rules. Figures as published at the time of writing.
+        </p>
       </section>
 
       {/* INSIGHTS */}

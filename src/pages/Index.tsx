@@ -229,28 +229,28 @@ const Index = () => {
   return (
     <div className="bg-white p-3" style={{ color: INK }}>
       {/* HERO */}
-      <section id="top" className="rounded-[28px] text-white overflow-hidden pt-5 px-5" style={{ backgroundColor: BLUE, ...grid(64) }}>
+      <section id="top" className="rounded-[28px] text-white overflow-hidden pt-5 px-5 min-h-[calc(100svh-24px)] flex flex-col" style={{ backgroundColor: BLUE, ...grid(64) }}>
         <div className="h-[60px]" aria-hidden="true" />
         <div className="fixed top-5 inset-x-0 z-50 px-5 pointer-events-none">
-        <header className={`pointer-events-auto max-w-[1000px] mx-auto rounded-full py-2 pr-2 pl-4 sm:pl-5 flex items-center justify-between gap-2 sm:gap-3 transition-all duration-300 ${scrolled ? "bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgba(5,15,80,0.18)]" : "bg-transparent"}`}>
+        <header className={`pointer-events-auto max-w-[1200px] mx-auto rounded-full border border-white/20 py-2 pr-2 pl-5 sm:pl-6 flex items-center justify-between gap-2 sm:gap-3 backdrop-blur-md transition-all duration-300 ${scrolled ? "bg-[#1238F5]/90 shadow-[0_10px_30px_rgba(5,15,80,0.25)]" : "bg-white/[0.04]"}`}>
           <a href="#top" className="flex items-center min-h-[44px]" aria-label="OQRA Accountants home">
-            <Wordmark color={scrolled ? INK : "#FFFFFF"} dot={scrolled ? BLUE : INK} />
-            <span className="ml-1.5 sm:ml-2 text-[10px] min-[400px]:text-[11px] sm:text-[13px] font-semibold tracking-[0.04em] sm:tracking-[0.08em] uppercase transition-colors duration-300" style={{ color: scrolled ? "#5A6080" : "#C8D2FF" }}>Accountants</span>
+            <Wordmark color="#FFFFFF" dot={INK} />
+            <span className="ml-1.5 sm:ml-2 text-[10px] min-[400px]:text-[11px] sm:text-[13px] font-semibold tracking-[0.04em] sm:tracking-[0.08em] uppercase transition-colors duration-300" style={{ color: "#C8D2FF" }}>Accountants</span>
           </a>
-          <nav aria-label="Main" className={`hidden md:flex gap-6 text-sm font-medium transition-colors duration-300 ${scrolled ? "text-[#3A4166] [&_a:hover]:text-[#1238F5]" : "text-white/90 [&_a:hover]:text-white"}`}>
+          <nav aria-label="Main" className="hidden md:flex gap-8 text-sm font-medium text-white/90 [&_a:hover]:text-white">
             <a href="#real-estate">Real estate</a>
             <a href="#services">Services</a>
             <a href="#insights">Insights</a>
             <a href="#news">News</a>
             <a href="#engage">Work with us</a>
           </nav>
-          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] px-4 sm:px-5 rounded-full text-sm font-semibold whitespace-nowrap transition-colors duration-300" style={scrolled ? { background: BLUE, color: "#FFFFFF" } : { background: "#FFFFFF", color: BLUE }}>
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] px-4 sm:px-5 rounded-full text-sm font-semibold whitespace-nowrap transition-colors duration-300" style={{ background: "#FFFFFF", color: BLUE }}>
             Book a<span className="hidden sm:inline">&nbsp;free</span>&nbsp;call
           </a>
         </header>
         </div>
 
-        <div className="max-w-[1180px] mx-auto px-5 pt-20 pb-16 md:pt-24 flex flex-wrap gap-10 items-end justify-between">
+        <div className="w-full my-auto px-1 sm:px-[clamp(8px,5vw,120px)] pt-14 pb-14 md:pt-16 flex flex-wrap gap-10 items-end justify-between">
           <div className="flex-[999_1_560px] min-w-0">
             <div className="flex flex-wrap gap-2 mb-7">
               {["UK, Ireland & US accountants", "Real estate", "Accounts, payroll & tax", "Financial controller", "Fractional CFO"].map((t, i) => (
@@ -260,11 +260,11 @@ const Index = () => {
                 </span>
               ))}
             </div>
-            <h1 className="font-bold text-[clamp(44px,6.2vw,86px)] leading-none tracking-[-0.045em]">
+            <h1 className="font-bold text-[clamp(44px,6.4vw,104px)] leading-none tracking-[-0.045em] max-w-[1050px]">
               Financial control for real estate investors <span className="font-normal" style={{ color: "#B9C6FF" }}>and growing businesses.</span>
             </h1>
           </div>
-          <div className="flex-[1_1_300px] min-w-0 max-w-[380px]">
+          <div className="flex-[1_1_300px] min-w-0 max-w-[420px]">
             <p className="text-[17px]" style={{ color: "#DDE3FF" }}>
               Books, reconciliations and reporting for rental portfolios and the businesses behind them, across the UK, Ireland and the US.
               <strong className="text-white font-bold"> The finance function you need, without the full-time hire.</strong>

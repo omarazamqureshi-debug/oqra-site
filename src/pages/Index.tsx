@@ -90,6 +90,13 @@ const engagements = [
   { icon: LineChart, title: "Part-time CFO", body: "Strategy, cash flow, funding and refinance planning." },
 ];
 
+const Wordmark = ({ size = 24, color = INK }: { size?: number; color?: string }) => (
+  <span className="inline-flex items-center font-extrabold leading-none" style={{ fontSize: size, letterSpacing: "-0.045em", color }}>
+    oqra
+    <span aria-hidden="true" className="rounded-full ml-[0.1em]" style={{ width: size * 0.26, height: size * 0.26, background: BLUE, transform: `translateY(${size * 0.04}px)` }} />
+  </span>
+);
+
 const Pill = ({ children }: { children: React.ReactNode }) => (
   <p className="inline-block mb-4 rounded-full px-3.5 py-1 text-[13px] font-semibold" style={{ background: "#EAEEFF", color: BLUE }}>{children}</p>
 );
@@ -118,9 +125,8 @@ const Index = () => {
       {/* HERO */}
       <section id="top" className="rounded-[28px] text-white overflow-hidden pt-5 px-5" style={{ backgroundColor: BLUE, ...grid(64) }}>
         <header className="max-w-[1000px] mx-auto bg-white rounded-full py-2 pr-2 pl-5 flex flex-wrap items-center justify-between gap-3 shadow-[0_8px_30px_rgba(5,15,80,0.18)]">
-          <a href="#top" className="flex items-center gap-2" style={{ color: INK }} aria-label="OQRA home">
-            <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="8" fill={BLUE} /><path d="M7.5 15.5l5.5-5.5 5.5 5.5" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            <span className="font-extrabold text-[19px] tracking-[0.06em]">oqra</span>
+          <a href="#top" className="flex items-center min-h-[44px]" style={{ color: INK }} aria-label="OQRA home">
+            <Wordmark />
           </a>
           <nav aria-label="Main" className="hidden md:flex gap-6 text-sm font-medium" style={{ color: "#3A4166" }}>
             <a href="#real-estate" className="hover:text-[#1238F5]">Real estate</a>
@@ -374,7 +380,7 @@ const Index = () => {
           </p>
         </div>
         <footer className="pt-6 pb-20 md:pb-3 px-3 flex flex-wrap justify-between gap-3 text-sm" style={{ color: "#5A6080" }}>
-          <span>© {new Date().getFullYear()} OQRA. Accounting, financial control &amp; part-time CFO.</span>
+          <span className="inline-flex items-center gap-3"><Wordmark size={18} /> © {new Date().getFullYear()} OQRA. Accounting, financial control &amp; part-time CFO.</span>
           <span className="flex gap-5">
             <a href="https://www.linkedin.com/company/110583454/" target="_blank" rel="noopener noreferrer" className="hover:text-[#1238F5]">LinkedIn</a>
             <span>UK · Ireland · US</span>

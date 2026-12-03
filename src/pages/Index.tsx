@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { ArrowUpRight, Building2, LineChart, Landmark, Hammer, FileSpreadsheet, ShieldCheck, Users } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Linkedin, Building2, LineChart, Landmark, Hammer, FileSpreadsheet, ShieldCheck, Users } from "lucide-react";
 import MobileCtaBar from "@/components/MobileCtaBar";
 import { BOOKING_URL } from "@/lib/utils";
 
@@ -115,6 +115,56 @@ const guides = [
   },
 ];
 
+const LINKEDIN_URL = "https://www.linkedin.com/company/110583454/";
+
+const news = [
+  {
+    tag: "UK · Autumn Budget 2026",
+    date: "10/28/2026",
+    big: "Up to 49%",
+    title: "Landlord tax rates rise again from April 2027",
+    body: "A further two point rise on property income takes the basic, higher and additional rates to 24%, 44% and 49%.",
+    url: "https://www.mortgagesolutions.co.uk/mortgage-news/2026/10/28/autumn-budget-2026-chancellor-delivers-landlords-an-underhand-blow-with-doubled-tax-rate/",
+    bg: BLUE,
+  },
+  {
+    tag: "UK · Making Tax Digital",
+    date: "04/06/2026",
+    big: "£50k → £30k",
+    title: "MTD for Income Tax is live, and widens in April 2027",
+    body: "Sole traders and landlords over £50,000 now file quarterly. The threshold drops to £30,000 from April 2027 and £20,000 from April 2028.",
+    url: "https://www.gov.uk/government/collections/making-tax-digital-for-income-tax",
+    bg: INK,
+  },
+  {
+    tag: "Ireland · Budget 2027",
+    date: "10/06/2026",
+    big: "33% → 31%",
+    title: "Capital gains tax cut to 31% from 10/07/2026",
+    body: "The standard CGT rate falls to 31%. Disposals of development land stay at 33%. Rent-a-room relief rises to €16,000.",
+    url: "https://kpmg.com/ie/en/insights/tax/budget-2027/headlines.html",
+    bg: "#0B1F8F",
+  },
+  {
+    tag: "US · Real estate tax",
+    date: "07/04/2025",
+    big: "100%",
+    title: "Bonus depreciation is back, permanently",
+    body: "Qualifying property acquired and placed in service after 01/19/2025 can be expensed in full in year one. Cost segregation matters again.",
+    url: "https://www.rsmus.com/insights/services/business-tax/obbba-tax-real-estate-construction",
+    bg: "#2A1FB8",
+  },
+  {
+    tag: "From OQRA",
+    date: "LinkedIn",
+    big: "Follow",
+    title: "Get these updates first on LinkedIn",
+    body: "Short, practical takes on UK, Ireland and US tax changes for landlords, investors and growing businesses.",
+    url: LINKEDIN_URL,
+    bg: "#121A3D",
+  },
+];
+
 const steps = [
   { title: "Free 30 min call", body: "Tell us about your portfolio or business, your entities and what is not working today." },
   { title: "Scope and catch up", body: "We agree the scope, connect to your software and bring the books up to date." },
@@ -156,6 +206,7 @@ const ArrowBtn = ({ label, big = false }: { label: string; big?: boolean }) => (
 const Index = () => {
   const [svc, setSvc] = useState(0);
   const [region, setRegion] = useState(0);
+  const newsRef = useRef<HTMLDivElement>(null);
   const cur = services[svc];
 
   return (
@@ -170,6 +221,7 @@ const Index = () => {
             <a href="#real-estate" className="hover:text-[#1238F5]">Real estate</a>
             <a href="#services" className="hover:text-[#1238F5]">Services</a>
             <a href="#insights" className="hover:text-[#1238F5]">Insights</a>
+            <a href="#news" className="hover:text-[#1238F5]">News</a>
             <a href="#engage" className="hover:text-[#1238F5]">Work with us</a>
           </nav>
           <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] px-5 rounded-full text-sm font-semibold text-white" style={{ background: BLUE }}>
@@ -384,6 +436,49 @@ const Index = () => {
         </div>
       </section>
 
+      {/* NEWS */}
+      <section id="news" className="pt-24 pb-10">
+        <div className="max-w-[1180px] mx-auto px-5 flex flex-wrap justify-between items-end gap-6">
+          <h2 className="text-[clamp(34px,4.4vw,56px)] leading-[1.05] tracking-[-0.04em]"><strong className="font-extrabold">Latest news</strong><br />&amp; updates</h2>
+          <p className="max-w-[420px]" style={{ color: "#5A6080" }}>Tax and accounting changes that matter to landlords, investors and growing businesses in the UK, Ireland and the US.</p>
+          <div className="flex items-center gap-3">
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-[48px] px-5 rounded-full font-semibold text-white whitespace-nowrap" style={{ background: BLUE }}>
+              <Linkedin className="w-4 h-4" aria-hidden="true" /> <span className="hidden sm:inline">Follow on</span> LinkedIn
+            </a>
+            <button type="button" aria-label="Previous news" onClick={() => newsRef.current?.scrollBy({ left: -420, behavior: "smooth" })} className="w-12 h-12 rounded-full border flex items-center justify-center hover:bg-[#EAEEFF]" style={{ borderColor: "#D6DBEA" }}>
+              <ArrowLeft className="w-5 h-5" aria-hidden="true" />
+            </button>
+            <button type="button" aria-label="Next news" onClick={() => newsRef.current?.scrollBy({ left: 420, behavior: "smooth" })} className="w-12 h-12 rounded-full border flex items-center justify-center hover:bg-[#EAEEFF]" style={{ borderColor: "#D6DBEA" }}>
+              <ArrowRight className="w-5 h-5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+        <div ref={newsRef} className="mt-12 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ paddingInline: "max(20px, calc((100vw - 1180px) / 2))", scrollPaddingInline: "max(20px, calc((100vw - 1180px) / 2))" }}>
+          {news.map((n) => (
+            <a key={n.title} href={n.url} target="_blank" rel="noopener noreferrer" className="group snap-start shrink-0 w-[300px] sm:w-[380px]">
+              <div className="relative rounded-[28px] h-[400px] sm:h-[460px] overflow-hidden text-white p-8 flex flex-col justify-between transition-transform duration-300 group-hover:-translate-y-1" style={{ backgroundColor: n.bg, ...grid(40, 0.08) }}>
+                <div className="flex justify-between items-start gap-3 text-[13px] font-semibold" style={{ color: "#C8D2FF" }}>
+                  <span>{n.tag}</span>
+                  <span>{n.date}</span>
+                </div>
+                <p className="text-[clamp(44px,5vw,60px)] font-extrabold tracking-[-0.05em] leading-none">{n.big}</p>
+                <div className="flex items-center gap-2 text-sm font-semibold">
+                  <span className="text-[17px] font-extrabold tracking-[0.01em]">OQRA</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                  <span style={{ color: "#C8D2FF" }}>{n.tag.startsWith("From") ? "Insight" : "Update"}</span>
+                </div>
+              </div>
+              <h3 className="mt-5 text-[19px] font-bold tracking-[-0.015em] leading-snug group-hover:text-[#1238F5]">{n.title}</h3>
+              <p className="mt-1.5 text-[15px]" style={{ color: "#5A6080" }}>{n.body}</p>
+              <span className="mt-3 inline-flex items-center gap-2 font-semibold" style={{ color: BLUE }}>
+                {n.tag.startsWith("From") ? "Read on LinkedIn" : "Read more"}
+                <span className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: BLUE }}><ArrowUpRight className="w-3.5 h-3.5 text-white" aria-hidden="true" /></span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
       {/* HOW IT WORKS */}
       <section className="max-w-[1180px] mx-auto px-5 pt-24 pb-10">
         <div className="text-center">
@@ -454,7 +549,7 @@ const Index = () => {
         <footer className="pt-6 pb-20 md:pb-3 px-3 flex flex-wrap justify-between gap-3 text-sm" style={{ color: "#5A6080" }}>
           <span className="inline-flex items-center gap-3"><Wordmark size={18} /> © {new Date().getFullYear()} OQRA. Accounting, financial control &amp; fractional CFO.</span>
           <span className="flex gap-5">
-            <a href="https://www.linkedin.com/company/110583454/" target="_blank" rel="noopener noreferrer" className="hover:text-[#1238F5]">LinkedIn</a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="OQRA on LinkedIn" className="inline-flex items-center gap-1.5 hover:text-[#1238F5]"><Linkedin className="w-4 h-4" aria-hidden="true" /> LinkedIn</a>
             <span>UK · Ireland · US</span>
           </span>
         </footer>

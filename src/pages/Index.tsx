@@ -22,7 +22,7 @@ const realEstate = [
 ];
 
 const services = [
-  { title: "Part-time CFO", body: "Strategic finance for growing businesses and investors: cash flow, funding, KPIs and decisions backed by numbers you can trust." },
+  { title: "Fractional CFO", body: "Strategic finance for growing businesses and investors: cash flow, funding, KPIs and decisions backed by numbers you can trust." },
   { title: "Financial controller", body: "Month-end close, reconciliations, controls and reporting, run like an in-house finance function without the full-time cost." },
   { title: "Real estate accounting", body: "Rental portfolios across multiple LLCs: property manager reconciliations, rehab and refinance accounting, and property-level P&Ls." },
   { title: "Investor & lender reporting", body: "Investor statements, capital accounts and lender packs that reconcile to source, every time." },
@@ -124,7 +124,7 @@ const steps = [
 const engagements = [
   { icon: FileSpreadsheet, title: "Bookkeeping & reconciliations", body: "Monthly books and reconciliations across your entities and software." },
   { icon: Users, title: "Financial controller", body: "Close, controls, property-level reporting and investor packs.", featured: true },
-  { icon: LineChart, title: "Part-time CFO", body: "Strategy, cash flow, funding and refinance planning." },
+  { icon: LineChart, title: "Fractional CFO", body: "Strategy, cash flow, funding and refinance planning." },
 ];
 
 const Wordmark = ({ size = 22, color = INK }: { size?: number; color?: string }) => (
@@ -180,7 +180,7 @@ const Index = () => {
         <div className="max-w-[1180px] mx-auto px-5 pt-20 pb-16 md:pt-24 flex flex-wrap gap-10 items-end justify-between">
           <div className="flex-[999_1_560px] min-w-0">
             <div className="flex flex-wrap gap-2 mb-7">
-              {["UK, Ireland & US accountants", "Real estate", "Accounts, payroll & tax", "Financial controller", "Part-time CFO"].map((t, i) => (
+              {["UK, Ireland & US accountants", "Real estate", "Accounts, payroll & tax", "Financial controller", "Fractional CFO"].map((t, i) => (
                 <span key={t} className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium border" style={{ background: "rgba(255,255,255,0.14)", borderColor: "rgba(255,255,255,0.28)" }}>
                   {i === 0 && <span className="w-[7px] h-[7px] rounded-full" style={{ background: "#7CF3C4" }} />}
                   {t}
@@ -452,7 +452,7 @@ const Index = () => {
           </p>
         </div>
         <footer className="pt-6 pb-20 md:pb-3 px-3 flex flex-wrap justify-between gap-3 text-sm" style={{ color: "#5A6080" }}>
-          <span className="inline-flex items-center gap-3"><Wordmark size={18} /> © {new Date().getFullYear()} OQRA. Accounting, financial control &amp; part-time CFO.</span>
+          <span className="inline-flex items-center gap-3"><Wordmark size={18} /> © {new Date().getFullYear()} OQRA. Accounting, financial control &amp; fractional CFO.</span>
           <span className="flex gap-5">
             <a href="https://www.linkedin.com/company/110583454/" target="_blank" rel="noopener noreferrer" className="hover:text-[#1238F5]">LinkedIn</a>
             <span>UK · Ireland · US</span>

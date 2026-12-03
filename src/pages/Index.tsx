@@ -223,9 +223,10 @@ const Index = () => {
     <div className="bg-white p-3" style={{ color: INK }}>
       {/* HERO */}
       <section id="top" className="rounded-[28px] text-white overflow-hidden pt-5 px-5" style={{ backgroundColor: BLUE, ...grid(64) }}>
-        <header className="max-w-[1000px] mx-auto bg-white rounded-full py-2 pr-2 pl-5 flex flex-wrap items-center justify-between gap-3 shadow-[0_8px_30px_rgba(5,15,80,0.18)]">
-          <a href="#top" className="flex items-center min-h-[44px]" style={{ color: INK }} aria-label="OQRA home">
+        <header className="max-w-[1000px] mx-auto bg-white rounded-full py-2 pr-2 pl-4 sm:pl-5 flex items-center justify-between gap-2 sm:gap-3 shadow-[0_8px_30px_rgba(5,15,80,0.18)]">
+          <a href="#top" className="flex items-center min-h-[44px]" style={{ color: INK }} aria-label="OQRA Accountants home">
             <Wordmark />
+            <span className="ml-1.5 sm:ml-2 text-[10px] min-[400px]:text-[11px] sm:text-[13px] font-semibold tracking-[0.04em] sm:tracking-[0.08em] uppercase" style={{ color: "#5A6080" }}>Accountants</span>
           </a>
           <nav aria-label="Main" className="hidden md:flex gap-6 text-sm font-medium" style={{ color: "#3A4166" }}>
             <a href="#real-estate" className="hover:text-[#1238F5]">Real estate</a>
@@ -234,8 +235,8 @@ const Index = () => {
             <a href="#news" className="hover:text-[#1238F5]">News</a>
             <a href="#engage" className="hover:text-[#1238F5]">Work with us</a>
           </nav>
-          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] px-5 rounded-full text-sm font-semibold text-white" style={{ background: BLUE }}>
-            Book a free call
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] px-4 sm:px-5 rounded-full text-sm font-semibold text-white whitespace-nowrap" style={{ background: BLUE }}>
+            Book a<span className="hidden sm:inline">&nbsp;free</span>&nbsp;call
           </a>
         </header>
 
@@ -561,9 +562,9 @@ const Index = () => {
           </p>
         </div>
         <footer className="pt-6 pb-20 md:pb-3 px-3 flex flex-wrap justify-between gap-3 text-sm" style={{ color: "#5A6080" }}>
-          <span className="inline-flex items-center gap-3"><Wordmark size={18} /> © {new Date().getFullYear()} OQRA. Accounting, financial control &amp; fractional CFO.</span>
+          <span className="inline-flex items-center gap-3"><Wordmark size={18} /> © {new Date().getFullYear()} OQRA Accountants. Accounting, financial control &amp; fractional CFO.</span>
           <span className="flex gap-5">
-            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="OQRA on LinkedIn" className="inline-flex items-center gap-1.5 hover:text-[#1238F5]"><Linkedin className="w-4 h-4" aria-hidden="true" /> LinkedIn</a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="OQRA Accountants on LinkedIn" className="inline-flex items-center gap-1.5 hover:text-[#1238F5]"><Linkedin className="w-4 h-4" aria-hidden="true" /> LinkedIn</a>
             <span>UK · Ireland · US</span>
           </span>
         </footer>

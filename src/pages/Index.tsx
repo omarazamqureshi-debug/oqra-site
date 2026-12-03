@@ -10,7 +10,17 @@ const grid = (size: number, alpha = 0.07) => ({
   backgroundSize: `${size}px ${size}px`,
 });
 
-const software = ["Buildium", "AppFolio", "QuickBooks", "Xero", "Airtable", "TaxAct", "Mercury", "Excel", "Google Sheets"];
+const software: { name: string; src?: string; w?: number; h?: number }[] = [
+  { name: "Buildium", src: "/logos/buildium.png", w: 107, h: 34 },
+  { name: "AppFolio", src: "/logos/appfolio.png", w: 109, h: 28 },
+  { name: "QuickBooks", src: "/logos/quickbooks.png", w: 118, h: 30 },
+  { name: "Xero", src: "/logos/xero.png", w: 86, h: 24 },
+  { name: "Airtable", src: "/logos/airtable.png", w: 115, h: 24 },
+  { name: "TaxAct", src: "/logos/taxact.png", w: 94, h: 20 },
+  { name: "Mercury", src: "/logos/mercury.png", w: 112, h: 26 },
+  { name: "Excel", src: "/logos/excel.png", w: 87, h: 36 },
+  { name: "Google Sheets" },
+];
 
 const realEstate = [
   { icon: Building2, title: "Portfolio & entity accounting", body: "Books for every LLC and property, reconciled to the bank and to your property management software." },
@@ -255,11 +265,15 @@ const Index = () => {
         {/* SOFTWARE MARQUEE */}
         <div className="-mx-5 border-t py-6 overflow-hidden" style={{ borderColor: "rgba(255,255,255,0.18)" }}>
           <p className="text-center text-xs font-semibold tracking-[0.12em] uppercase mb-4" style={{ color: "#B9C6FF" }}>Working inside the software you already use</p>
-          <div className="relative overflow-hidden" aria-label={`Software: ${software.join(", ")}`}>
-            <div className="marquee-track flex w-max gap-14 pr-14" aria-hidden="true">
-              {[...software, ...software].map((s, i) => (
-                <span key={i} className="text-[22px] font-bold tracking-[-0.02em] whitespace-nowrap" style={{ color: "#DDE3FF" }}>{s}</span>
-              ))}
+          <div className="relative overflow-hidden" aria-label={`Software: ${software.map((s) => s.name).join(", ")}`}>
+            <div className="marquee-track flex w-max items-center gap-16 pr-16" aria-hidden="true">
+              {[...software, ...software].map((s, i) =>
+                s.src ? (
+                  <span key={i} className="shrink-0 block" style={{ width: s.w, height: s.h, backgroundColor: "#DDE3FF", WebkitMaskImage: `url(${s.src})`, maskImage: `url(${s.src})`, WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center" }} />
+                ) : (
+                  <span key={i} className="text-[22px] font-bold tracking-[-0.02em] whitespace-nowrap" style={{ color: "#DDE3FF" }}>{s.name}</span>
+                )
+              )}
             </div>
           </div>
         </div>

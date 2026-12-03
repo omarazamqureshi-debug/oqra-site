@@ -90,10 +90,10 @@ const engagements = [
   { icon: LineChart, title: "Part-time CFO", body: "Strategy, cash flow, funding and refinance planning." },
 ];
 
-const Wordmark = ({ size = 24, color = INK }: { size?: number; color?: string }) => (
-  <span className="inline-flex items-center font-extrabold leading-none" style={{ fontSize: size, letterSpacing: "-0.045em", color }}>
-    oqra
-    <span aria-hidden="true" className="rounded-full ml-[0.1em]" style={{ width: size * 0.26, height: size * 0.26, background: BLUE, transform: `translateY(${size * 0.04}px)` }} />
+const Wordmark = ({ size = 22, color = INK }: { size?: number; color?: string }) => (
+  <span className="inline-flex items-baseline font-extrabold leading-none" style={{ fontSize: size, letterSpacing: "0.01em", color }}>
+    OQRA
+    <span aria-hidden="true" className="inline-block rounded-full" style={{ width: size * 0.3, height: size * 0.3, marginLeft: size * 0.1, background: BLUE }} />
   </span>
 );
 

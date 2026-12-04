@@ -232,19 +232,19 @@ const Index = () => {
       <section id="top" className="rounded-[28px] text-white overflow-hidden pt-5 px-5 min-h-[calc(100svh-24px)] flex flex-col" style={{ backgroundColor: BLUE, ...grid(64) }}>
         <div className="h-[60px]" aria-hidden="true" />
         <div className="fixed top-5 inset-x-0 z-50 px-5 pointer-events-none">
-        <header className={`pointer-events-auto max-w-[1400px] mx-auto rounded-full border border-white/20 py-2 pr-2 pl-5 sm:pl-6 flex items-center justify-between gap-2 sm:gap-3 backdrop-blur-md transition-all duration-300 ${scrolled ? "bg-[#1238F5]/90 shadow-[0_10px_30px_rgba(5,15,80,0.25)]" : "bg-white/[0.04]"}`}>
+        <header className={`pointer-events-auto max-w-[1400px] mx-auto rounded-full border border-white/20 py-2 pr-2 pl-5 sm:pl-6 flex items-center justify-between gap-2 sm:gap-3 transition-all duration-300 ${scrolled ? "bg-white/75 backdrop-blur-xl border-white/70 shadow-[0_8px_32px_rgba(10,15,44,0.12)]" : "bg-white/[0.04] backdrop-blur-md"}`}>
           <a href="#top" className="flex items-center min-h-[44px]" aria-label="OQRA Accountants home">
-            <Wordmark color="#FFFFFF" dot={INK} />
-            <span className="ml-1.5 sm:ml-2 text-[10px] min-[400px]:text-[11px] sm:text-[13px] font-semibold tracking-[0.04em] sm:tracking-[0.08em] uppercase transition-colors duration-300" style={{ color: "#C8D2FF" }}>Accountants</span>
+            <Wordmark color={scrolled ? INK : "#FFFFFF"} dot={scrolled ? BLUE : INK} />
+            <span className="ml-1.5 sm:ml-2 text-[10px] min-[400px]:text-[11px] sm:text-[13px] font-semibold tracking-[0.04em] sm:tracking-[0.08em] uppercase transition-colors duration-300" style={{ color: scrolled ? "#5A6080" : "#C8D2FF" }}>Accountants</span>
           </a>
-          <nav aria-label="Main" className="hidden md:flex gap-8 text-sm font-medium text-white/90 [&_a:hover]:text-white">
+          <nav aria-label="Main" className={`hidden md:flex gap-8 text-sm font-medium transition-colors duration-300 ${scrolled ? "text-[#2A3157] [&_a:hover]:text-[#1238F5]" : "text-white/90 [&_a:hover]:text-white"}`}>
             <a href="#real-estate">Real estate</a>
             <a href="#services">Services</a>
             <a href="#insights">Insights</a>
             <a href="#news">News</a>
             <a href="#engage">Work with us</a>
           </nav>
-          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] px-4 sm:px-5 rounded-full text-sm font-semibold whitespace-nowrap transition-colors duration-300" style={{ background: "#FFFFFF", color: BLUE }}>
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] px-4 sm:px-5 rounded-full text-sm font-semibold whitespace-nowrap transition-colors duration-300" style={scrolled ? { background: BLUE, color: "#FFFFFF" } : { background: "#FFFFFF", color: BLUE }}>
             Book a<span className="hidden sm:inline">&nbsp;free</span>&nbsp;call
           </a>
         </header>
